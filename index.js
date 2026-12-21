@@ -35,7 +35,7 @@ const config = {
 			{ ignoreAtRules: ["custom-variant", "utility"] },
 		],
 
-		/** Allow `@tailwind` (v3) directive, and tailwind (v4) directives. */
+		/** Allow tailwind directives. */
 		"at-rule-no-unknown": [
 			true,
 			{
@@ -45,7 +45,6 @@ const config = {
 					"plugin",
 					"reference",
 					"source",
-					"tailwind",
 					"theme",
 					"utility",
 					"variant",
@@ -82,8 +81,8 @@ const config = {
 		/** Prefer plain strings over `url()` in `@import` statements. */
 		"import-notation": ["string"],
 
-		/** Allow `screen`, `theme`, and `--theme` functions, used by tailwind. */
-		"media-query-no-invalid": [true, { ignoreFunctions: ["--theme", "screen", "theme"] }],
+		/** Allow `--theme` and `theme` functions, used by tailwind. */
+		"media-query-no-invalid": [true, { ignoreFunctions: ["--theme", "theme"] }],
 
 		/** Overwrite defaults from `stylelint-config-standard` to allow `#__nuxt`. */
 		"selector-id-pattern": [
