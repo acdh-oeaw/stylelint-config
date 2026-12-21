@@ -27,11 +27,15 @@ const config = {
 
 		/** Allow `@apply` tailwind directive. */
 		"at-rule-no-deprecated": [true, { ignoreAtRules: ["apply"] }],
+		"at-rule-prelude-no-invalid": [true, { ignoreAtRules: ["apply"] }],
 
-		/** Don't require nesting selectors in tailwind `@utility` blocks. */
-		"nesting-selector-no-missing-scoping-root": [true, { ignoreAtRules: ["utility"] }],
+		/** Don't require nesting selectors in tailwind `@utility` and `@custom-variant` blocks. */
+		"nesting-selector-no-missing-scoping-root": [
+			true,
+			{ ignoreAtRules: ["custom-variant", "utility"] },
+		],
 
-		/** Allow `@tailwind` (v3) directive, and tailwind (v4) directives. */
+		/** Allow tailwind directives. */
 		"at-rule-no-unknown": [
 			true,
 			{
@@ -41,7 +45,6 @@ const config = {
 					"plugin",
 					"reference",
 					"source",
-					"tailwind",
 					"theme",
 					"utility",
 					"variant",
@@ -64,19 +67,22 @@ const config = {
 		],
 
 		/** Allow functions used by tailwind. */
-		"function-no-unknown": [true, { ignoreFunctions: ["--alpha", "--spacing", "theme"] }],
+		"function-no-unknown": [
+			true,
+			{ ignoreFunctions: ["--alpha", "--spacing", "--theme", "theme"] },
+		],
 
 		/** Don't report values containing functions used by tailwind as unknown. */
 		"declaration-property-value-no-unknown": [
 			true,
-			{ ignoreProperties: { "/.+/": ["/(?:^|[^\\w-])(?:--alpha|--spacing|theme)\\(/"] } },
+			{ ignoreProperties: { "/.+/": ["/(?:^|[^\\w-])(?:--alpha|--spacing|--theme|theme)\\(/"] } },
 		],
 
 		/** Prefer plain strings over `url()` in `@import` statements. */
 		"import-notation": ["string"],
 
-		/** Allow `screen` and `theme` functions, used by tailwind. */
-		"media-query-no-invalid": [true, { ignoreFunctions: ["screen", "theme"] }],
+		/** Allow `--theme` and `theme` functions, used by tailwind. */
+		"media-query-no-invalid": [true, { ignoreFunctions: ["--theme", "theme"] }],
 
 		/** Overwrite defaults from `stylelint-config-standard` to allow `#__nuxt`. */
 		"selector-id-pattern": [
