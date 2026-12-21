@@ -1,6 +1,6 @@
 {
 	"name": "@acdh-oeaw/stylelint-config",
-	"version": "4.0.0",
+	"version": "5.0.0",
 	"license": "MIT",
 	"repository": {
 		"url": "https://github.com/acdh-oeaw/stylelint-config"
