@@ -27,6 +27,7 @@ const config = {
 
 		/** Allow `@apply` tailwind directive. */
 		"at-rule-no-deprecated": [true, { ignoreAtRules: ["apply"] }],
+		"at-rule-prelude-no-invalid": [true, { ignoreAtRules: ["apply"] }],
 
 		/** Don't require nesting selectors in tailwind `@utility` blocks. */
 		"nesting-selector-no-missing-scoping-root": [true, { ignoreAtRules: ["utility"] }],
